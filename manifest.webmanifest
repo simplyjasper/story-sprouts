@@ -1,0 +1,13 @@
+{
+  "name": "Story Sprouts · 故事芽芽",
+  "short_name": "Story Sprouts",
+  "description": "Bilingual read-along picture stories for children aged 5–7.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#2f9e5a",
+  "icons": [
+    {"src": "img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
