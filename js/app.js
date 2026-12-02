@@ -45,7 +45,9 @@ function confetti(n = 90) { if (reduce) return; const d = devicePixelRatio || 1;
 function step() { cx.clearRect(0, 0, innerWidth, innerHeight); parts = parts.filter(p => p.y < innerHeight + 30); for (const p of parts) { p.vy += .38; p.x += p.vx; p.y += p.vy; p.a += p.va; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.r / 2, -p.r / 3, p.r, p.r * .66); cx.restore() } raf = parts.length ? requestAnimationFrame(step) : 0 }
 
 /* ---------- small renderers ---------- */
-const scene = id => `<svg viewBox="0 0 400 250" role="img" aria-label="">${SCENES[id].split('id="sk"').join(`id="sk-${id}"`).split('url(#sk)').join(`url(#sk-${id})`)}</svg>`;
+const PICS = window.PICS || {};
+const scene = (id, lang, big) => { const k = (lang || V.lang || 'en') + '-' + id; if (PICS[k]) return `<img src="${PICS[k]}" alt="" ${big ? '' : 'loading="lazy"'} decoding="async">`;
+  return `<svg viewBox="0 0 400 250" ${big ? 'preserveAspectRatio="xMidYMid slice"' : ''} role="img" aria-label="">${SCENES[id].split('id="sk"').join(`id="sk-${id}"`).split('url(#sk)').join(`url(#sk-${id})`)}</svg>` };
 const icon = (id, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 const stars3 = n => `<span class="stars3" aria-label="${n} of 3 stars">${[0, 1, 2].map(i => icon(i < n ? 'star' : 'star0')).join('')}</span>`;
 const ruby = arr => { const out = []; for (const [c, p] of arr) { if (p) out.push(`<ruby class="w">${esc(c)}<rt>${esc(p)}</rt></ruby>`); else if (out.length && /^[。，！？、：”）]$/.test(c)) out[out.length - 1] = `<span class="nb">${out[out.length - 1]}${esc(c)}</span>`; else out.push(esc(c)) } return out.join('') };
@@ -74,7 +76,7 @@ function whoBox() {
 }
 function home() {
   const langCard = lang => { const p = progress(lang), L = LANG[lang], hero = lang === 'en' ? 'pig' : 'panda';
-    return `<a class="lang" href="#${lang}"><div class="pic">${scene(hero)}<span class="flag ${lang === 'zh' ? 'zhf' : ''}">${L.flag}</span></div>
+    return `<a class="lang" href="#${lang}"><div class="pic">${scene(hero, lang)}<span class="flag ${lang === 'zh' ? 'zhf' : ''}">${L.flag}</span></div>
     <div class="body"><h3 class="${lang === 'zh' ? 'zhf' : ''}">${L.name}</h3><p class="${lang === 'zh' ? 'zhf' : ''}">${L.blurb}</p>
     <div class="meter" aria-hidden="true"><i style="width:${p.done / p.total * 100}%"></i></div>
     <div class="row"><span>${p.done} of ${p.total} stories read · ${p.stars} ★</span><span class="btn" style="min-height:44px">${p.done ? 'Continue' : 'Start reading'} →</span></div></div></a>` };
@@ -93,7 +95,7 @@ function home() {
     <p class="lede">Read-along picture stories in English and Chinese for children aged 5 to 7. Words light up as they’re read, and two quick questions check understanding.<span class="zhf">中英双语有声绘本，陪孩子一字一句读故事。</span></p>
     ${whoBox()}
   </div>
-  <div class="art" aria-hidden="true"><div class="card c1">${scene('fox')}</div><div class="card c2">${scene('moon')}</div><div class="card c3">${scene('duck')}</div><svg class="mascot" viewBox="0 0 120 120"><use href="#sprout"/></svg></div></section>
+  <div class="art" aria-hidden="true"><div class="card c1">${scene('fox', 'en')}</div><div class="card c2">${scene('moon', 'zh')}</div><div class="card c3">${scene('duck', 'en')}</div><svg class="mascot" viewBox="0 0 120 120"><use href="#sprout"/></svg></div></section>
   <section class="sec" id="choose"><h2 class="sech">Choose a language <span class="zhf" style="color:var(--muted);font-size:.7em">选择语言</span></h2><p class="sub">20 stories in each, with pictures, narration and questions.</p>
     <div class="langs">${langCard('en')}${langCard('zh')}</div></section>
   <section class="sec"><h2 class="sech">How it works</h2><p class="sub">Five calm minutes a story: read, listen, answer.</p>
@@ -109,7 +111,7 @@ function lib() {
   return `<main class="wrap"><section class="libhead"><div><h1 class="${lang === 'zh' ? 'zhf' : ''}">${L.name}</h1><p class="${lang === 'zh' ? 'zhf' : ''}">${L.blurb}</p></div>
   <div class="libstat"><div class="n"><span>${p.done} of ${p.total} read</span><span class="starn">${icon('star')}${p.stars}</span></div><div class="meter"><i style="width:${p.done / p.total * 100}%"></i></div>
   ${next >= 0 ? `<a class="btn" href="#${lang}-${next + 1}">${p.done ? 'Continue' : 'Start'}: #${next + 1} <span class="${lang === 'zh' ? 'zhf' : ''}">${esc(list[next].title)}</span></a>` : `<span style="font-weight:800;color:var(--green-d)">All stories read. Well done!</span>`}</div></section>
-  <div class="grid">${list.map((s, i) => { const g = starsFor(lang, s.id); return `<a class="book" href="#${lang}-${i + 1}"><div class="pic">${scene(s.id)}<span class="num">#${i + 1}</span>${g ? `<span class="badge">Read</span>` : ''}</div>
+  <div class="grid">${list.map((s, i) => { const g = starsFor(lang, s.id); return `<a class="book" href="#${lang}-${i + 1}"><div class="pic">${scene(s.id, lang)}<span class="num">#${i + 1}</span>${g ? `<span class="badge">Read</span>` : ''}</div>
     <div class="meta"><b class="${lang === 'zh' ? 'zhf' : ''}">${esc(s.title)}</b>${stars3(g)}</div></a>` }).join('')}</div>
   <footer class="foot"><span>© 2026 Jasper Ang · Story Sprouts 故事芽芽</span><a href="#home">Back to overview</a></footer></main>`;
 }
@@ -123,19 +125,20 @@ function story() {
   const lang = V.lang, zh = lang === 'zh', list = D[lang], s = list[V.i], st = V.st, n = list.length, r = reader();
   const all = s.qs.every((_, i) => st.q[i] === true);
   const T = (e, z) => zh ? z : e;
-  return `<main class="wrap ${zh ? 'zhp' : ''} ${S.pinyin ? '' : 'nopy'}">
-  <nav class="snav" aria-label="Story navigation"><a class="btn ghost" href="#${lang}-${V.i}" ${V.i ? '' : 'disabled aria-disabled="true"'} aria-label="${T('Previous story', '上一个')}">◀ <span class="lbl">${T('Back', '上一个')}</span></a>
+  return `<main class="wrap storyw ${zh ? 'zhp' : ''} ${S.pinyin ? '' : 'nopy'}">
+  <div class="navwrap"><nav class="snav" aria-label="Story navigation"><a class="btn ghost" href="#${lang}-${V.i}" ${V.i ? '' : 'disabled aria-disabled="true"'} aria-label="${T('Previous story', '上一个')}">◀ <span class="lbl">${T('Back', '上一个')}</span></a>
    <div class="mid"><a class="btn ghost" href="#${lang}">${T('All stories', '全部故事')}</a></div>
    <a class="btn" href="#${lang}-${V.i + 2}" ${V.i < n - 1 ? '' : 'disabled aria-disabled="true"'}><span class="lbl">${T('Next', '下一个')}</span> ▶</a></nav>
-  <div class="strip" id="strip">${list.map((x, i) => `<a class="chip ${i === V.i ? 'cur' : ''}" href="#${lang}-${i + 1}" aria-label="${i + 1}. ${esc(x.title)}" ${i === V.i ? 'aria-current="page"' : ''}>${scene(x.id)}<span class="cn">${i + 1}</span>${starsFor(lang, x.id) ? `<span class="ok">${icon('check')}</span>` : ''}</a>`).join('')}</div>
-  <div class="story"><article class="page">
+  <div class="strip" id="strip">${list.map((x, i) => `<a class="chip ${i === V.i ? 'cur' : ''}" href="#${lang}-${i + 1}" aria-label="${i + 1}. ${esc(x.title)}" ${i === V.i ? 'aria-current="page"' : ''}>${scene(x.id, lang)}<span class="cn">${i + 1}</span>${starsFor(lang, x.id) ? `<span class="ok">${icon('check')}</span>` : ''}</a>`).join('')}</div></div>
+  <div class="story"><section class="card piccard">
     <div class="phead"><span class="tag">#${V.i + 1}</span><h1 id="ttl">${zh ? ruby(s.py_title) : words(s.title)}</h1>${zh ? `<button class="toggle" data-act="py" aria-pressed="${S.pinyin}">拼音<i></i></button>` : ''}</div>
-    <div class="ppic">${scene(s.id)}</div>
-    <section class="text" aria-label="Story">${s.lines.map((l, i) => `<button class="line" data-act="line" data-v="${i}">${zh ? ruby(s.py_lines[i]) : words(l)}</button>`).join('')}</section>
+    <div class="ppic">${scene(s.id, lang, true)}</div>
     <div class="player"><button class="btn" id="readBtn" data-act="readall">${icon('play')}${T('Read to me', '读给我听')}</button>
-      <div class="spd" role="group" aria-label="${T('Reading speed', '朗读速度')}">${[['slow', T('Slow', '慢')], ['normal', T('Normal', '中')], ['fast', T('Fast', '快')]].map(([k, l]) => `<button data-act="speed" data-v="${k}" aria-pressed="${S.speed === k}">${l}</button>`).join('')}</div></div>
+      <div class="spd" role="group" aria-label="${T('Reading speed', '朗读速度')}">${[['slow', T('Slow', '慢')], ['normal', T('Normal', '中')], ['fast', T('Fast', '快')]].map(([k, l]) => `<button data-act="speed" data-v="${k}" aria-pressed="${S.speed === k}">${l}</button>`).join('')}</div></div></section>
+  <section class="card textcard"><div class="text" aria-label="Story">${s.lines.map((l, i) => `<button class="line" data-act="line" data-v="${i}">${zh ? ruby(s.py_lines[i]) : words(l)}</button>`).join('')}</div>
+
     <p class="hint">${T('Tip: tap any sentence to hear it.', '小提示：点一句话就能听。')}</p>
-  </article>
+  </section>
   <aside class="qpanel">
     <section class="qcard" aria-label="Questions"><h2>${T('Questions', '想一想')} <small>${s.qs.filter((_, i) => st.q[i] === true).length} / ${s.qs.length}</small></h2>${s.qs.map((q, i) => qHTML(q, i, st)).join('')}</section>
     ${all ? `<section class="donecard"><svg class="m" viewBox="0 0 120 120" aria-hidden="true"><use href="#sprout"/></svg><h3>${T(`Well done, ${esc(r?.name || 'reader')}!`, `${esc(r?.name || '')}，真棒！`)}</h3>${stars3(st.score)}
@@ -155,7 +158,10 @@ function render() {
   app.innerHTML = header() + body + (V.modal ? readersModal() : '');
   document.documentElement.lang = V.lang === 'zh' ? 'zh-CN' : 'en';
   const c = document.querySelector('.chip.cur'); if (c) { const sr = $('#strip'); sr.scrollLeft = c.offsetLeft - sr.clientWidth / 2 + c.clientWidth / 2 }
+  fitStory();
 }
+function fitStory() { const st = $('.story'); if (!st) return; document.documentElement.style.setProperty('--chrome', Math.round(st.getBoundingClientRect().top + scrollY + 14) + 'px') }
+addEventListener('resize', fitStory);
 function route() {
   stopVoice(); const h = location.hash.slice(1); let m;
   const modal = V.modal;

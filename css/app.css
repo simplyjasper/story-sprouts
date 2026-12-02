@@ -112,8 +112,10 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;
 .chip .cn{position:absolute;left:4px;top:4px;background:rgba(255,255,255,.95);color:#1d2a23;font-weight:800;font-size:12px;border-radius:7px;padding:3px 6px;line-height:1}
 .chip .ok{position:absolute;right:4px;bottom:4px;width:20px;height:20px;border-radius:50%;background:var(--green);display:grid;place-items:center}
 .chip .ok svg{width:12px;height:12px}
-.story{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:22px;align-items:start;padding-bottom:32px}
-.page{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+.story{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);grid-template-areas:"pic q" "text q";grid-template-rows:auto 1fr;gap:18px 22px;align-items:start;padding-bottom:32px}
+.card.piccard,.card.textcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+.piccard{grid-area:pic}.textcard{grid-area:text;padding:6px 0 4px}.qpanel{grid-area:q}
+.ppic img,.pic img,.chip img,.art .card img{width:100%;aspect-ratio:8/5;object-fit:cover;display:block}
 .phead{display:flex;align-items:center;gap:12px;padding:18px 22px;flex-wrap:wrap}
 .phead .tag{background:var(--soft);color:var(--green-d);font-weight:800;border-radius:10px;padding:4px 10px;font-size:15px}
 .phead h1{font-size:clamp(28px,3.4vw,38px);flex:1}
@@ -122,7 +124,7 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;
 .toggle i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
 .toggle[aria-pressed=true] i{background:var(--green)}.toggle[aria-pressed=true] i::after{left:19px}
 .ppic{line-height:0}.ppic svg{width:100%;height:auto;display:block}
-.text{padding:18px clamp(14px,2.4vw,26px) 8px;display:grid;gap:4px}
+.text{padding:12px clamp(14px,2.4vw,26px) 8px;display:grid;gap:4px}
 .line{text-align:left;font-family:Andika,Nunito,sans-serif;font-weight:400;font-size:clamp(25px,2.9vw,33px);line-height:1.35;padding:6px 12px;border-radius:14px;border:2px solid transparent;transition:background .15s}
 .line:hover{background:var(--soft)}
 .line.reading{background:var(--soft);border-color:color-mix(in srgb,var(--green) 40%,transparent)}
@@ -133,7 +135,7 @@ rt{display:block;font-family:Andika,sans-serif;font-size:.46em;line-height:1.25;
 .nb{white-space:nowrap;display:inline-flex;align-items:flex-end}
 .w{border-radius:8px;transition:background .1s,box-shadow .1s}
 .w.on{background:var(--hl);box-shadow:0 0 0 4px var(--hl)}
-.player{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:8px clamp(14px,2.4vw,26px) 20px;padding:12px;border-radius:20px;background:var(--soft)}
+.player{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px clamp(14px,2.4vw,22px);background:var(--soft)}
 .spd{display:inline-flex;background:var(--surface);border-radius:999px;padding:4px;border:1px solid var(--line)}
 .spd button{padding:8px 14px;border-radius:999px;font-weight:800;font-size:15px;min-height:42px;color:var(--muted);display:flex;align-items:center;gap:5px}
 .spd button[aria-pressed=true]{background:var(--green);color:#fff}
@@ -174,7 +176,35 @@ rt{display:block;font-family:Andika,sans-serif;font-size:.46em;line-height:1.25;
 .rline .del{color:var(--muted);font-size:14px;font-weight:800;padding:8px}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:40}
 
-@media(max-width:900px){.story{grid-template-columns:1fr}.qpanel{position:static}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.story{grid-template-columns:1fr;grid-template-areas:"pic" "text" "q"}.qpanel{position:static}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.hero{grid-template-columns:1fr}.art{max-width:420px;margin:0 auto}.langs,.steps{grid-template-columns:1fr}.libhead{grid-template-columns:1fr}.libstat{min-width:0}.tabs a{padding:8px 11px}}
 @media(max-width:560px){.brand small,.brand b{display:none}.who-btn .nm{display:none}.feats{grid-template-columns:1fr}.snav .lbl{display:none}.chip{width:84px}.opts{grid-template-columns:1fr 1fr}.bar .wrap{gap:8px}}
+/* tablet landscape: picture left; text and questions right; everything fits one screen */
+@media (min-width:900px) and (orientation:landscape) and (max-height:1100px){
+  .bar .wrap{min-height:56px}.brand svg{width:38px;height:38px}
+  .story .wrap,.wrap.storyw{max-width:1366px}
+  .navwrap{display:flex;align-items:center;gap:10px;padding:8px 0}
+  .snav{display:contents}.snav .btn{min-height:44px;padding:6px 14px;flex:none}
+  .snav>a:first-child{order:1}.strip{order:2;flex:1;padding:3px;gap:6px;margin:0}.snav .mid{order:3}.snav>a:last-child{order:4}
+  .chip{width:64px;border-radius:9px}.chip .cn{font-size:10px;padding:2px 4px}
+  .player{margin:0;border-radius:0;padding:10px 14px}
+  .story{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);grid-template-areas:"pic text" "pic q";grid-template-rows:auto minmax(0,1fr);gap:12px 18px;padding-bottom:12px;
+    height:calc(100dvh - var(--chrome,200px));min-height:440px}
+  .piccard{height:100%;display:flex;flex-direction:column}
+  .ppic{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:var(--soft)}
+  .ppic svg,.ppic img{width:100%;height:100%;max-height:100%;object-fit:cover}
+  .phead{padding:12px 18px}.phead h1{font-size:30px}
+  .textcard{padding-top:2px}.text{padding:8px 16px 4px;gap:0}
+  .line{font-size:clamp(21px,2.1vw,27px);padding:3px 10px;line-height:1.3}
+  .zhp .line{font-size:clamp(21px,1.95vw,26px)}
+  .player .btn{min-height:44px}.spd button{min-height:36px;padding:6px 12px}
+  .hint{display:none}
+  .qpanel{position:static;min-height:0;overflow:auto}
+  .qcard{padding:12px 16px}.qcard h2{font-size:20px}
+  .q{padding:8px 0 2px;margin-top:8px}.qtext{font-size:clamp(18px,1.8vw,22px);line-height:1.35}.zhp .qtext{font-size:clamp(17px,1.6vw,20px)}
+  .say{width:38px;height:38px}.opts{margin-top:8px;gap:8px}.opt{min-height:48px;padding:6px;font-size:clamp(18px,1.8vw,22px)}
+  .storyw .foot{display:none}
+  .donecard{position:fixed;right:24px;bottom:24px;width:300px;z-index:20;padding:16px;box-shadow:0 24px 50px -16px rgba(20,60,35,.45)}
+  .donecard svg.m{width:70px;height:70px}.donecard h3{font-size:22px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
