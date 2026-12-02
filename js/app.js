@@ -46,7 +46,7 @@ function step() { cx.clearRect(0, 0, innerWidth, innerHeight); parts = parts.fil
 
 /* ---------- small renderers ---------- */
 const PICS = window.PICS || {};
-const scene = (id, lang, big) => { const k = (lang || V.lang || 'en') + '-' + id; if (PICS[k]) return `<img src="${PICS[k]}" alt="" ${big ? '' : 'loading="lazy"'} decoding="async">`;
+const scene = (id, lang, big) => { const k = (lang || V.lang || 'en') + '-' + id; if (PICS[k]) return `<img src="${big ? PICS[k] : PICS[k].replace('.jpg', '-s.jpg')}" alt="" ${big ? '' : 'loading="lazy"'} decoding="async">`;
   return `<svg viewBox="0 0 400 250" ${big ? 'preserveAspectRatio="xMidYMid slice"' : ''} role="img" aria-label="">${SCENES[id].split('id="sk"').join(`id="sk-${id}"`).split('url(#sk)').join(`url(#sk-${id})`)}</svg>` };
 const icon = (id, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 const stars3 = n => `<span class="stars3" aria-label="${n} of 3 stars">${[0, 1, 2].map(i => icon(i < n ? 'star' : 'star0')).join('')}</span>`;
