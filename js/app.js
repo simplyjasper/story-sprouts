@@ -47,6 +47,7 @@ function step() { cx.clearRect(0, 0, innerWidth, innerHeight); parts = parts.fil
 /* ---------- small renderers ---------- */
 const PICS = window.PICS || {};
 const scene = (id, lang, big) => { const k = (lang || V.lang || 'en') + '-' + id; if (PICS[k]) return `<img src="${big ? PICS[k] : PICS[k].replace('.jpg', '-s.jpg')}" alt="" ${big ? '' : 'loading="lazy"'} decoding="async">`;
+  if (!SCENES[id]) return `<svg viewBox="0 0 400 250" ${big ? 'preserveAspectRatio="xMidYMid slice"' : ''} role="img" aria-label=""><defs><linearGradient id="ph-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf6e3"/><stop offset="1" stop-color="#e4f2dc"/></linearGradient></defs><rect width="400" height="250" fill="url(#ph-${id})"/><use href="#sprout" x="160" y="65" width="80" height="80" opacity=".55"/><text x="200" y="182" text-anchor="middle" font-family="Nunito,sans-serif" font-size="15" fill="#6b8f5e">Picture coming soon · 图画即将完成</text></svg>`;
   return `<svg viewBox="0 0 400 250" ${big ? 'preserveAspectRatio="xMidYMid slice"' : ''} role="img" aria-label="">${SCENES[id].split('id="sk"').join(`id="sk-${id}"`).split('url(#sk)').join(`url(#sk-${id})`)}</svg>` };
 const icon = (id, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 const stars3 = n => `<span class="stars3" aria-label="${n} of 3 stars">${[0, 1, 2].map(i => icon(i < n ? 'star' : 'star0')).join('')}</span>`;
@@ -96,7 +97,7 @@ function home() {
     ${whoBox()}
   </div>
   <div class="art" aria-hidden="true"><div class="card c1">${scene('fox', 'en')}</div><div class="card c2">${scene('moon', 'zh')}</div><div class="card c3">${scene('duck', 'en')}</div><svg class="mascot" viewBox="0 0 120 120"><use href="#sprout"/></svg></div></section>
-  <section class="sec" id="choose"><h2 class="sech">Choose a language <span class="zhf" style="color:var(--muted);font-size:.7em">选择语言</span></h2><p class="sub">20 stories in each, with pictures, narration and questions.</p>
+  <section class="sec" id="choose"><h2 class="sech">Choose a language <span class="zhf" style="color:var(--muted);font-size:.7em">选择语言</span></h2><p class="sub">${STORIES.en.length} stories in each, with pictures, narration and questions.</p>
     <div class="langs">${langCard('en')}${langCard('zh')}</div></section>
   <section class="sec"><h2 class="sech">How it works</h2><p class="sub">Five calm minutes a story: read, listen, answer.</p>
     <div class="steps">${steps.map(([ic, bg, fg, h, p]) => `<div class="step"><div class="ic" style="background:${bg};color:${fg}">${icon(ic)}</div><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></section>

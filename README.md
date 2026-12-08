@@ -2,7 +2,7 @@
 
 Read-along picture stories in **English and Chinese** for children aged 5–7.
 
-- 40 original illustrated stories (20 English, 20 Chinese), each with two comprehension questions
+- 60 original illustrated stories (30 English, 30 Chinese), each with two comprehension questions
 - Natural recorded narration with **word-by-word highlighting**
 - Three reading speeds: Slow, Normal and Fast
 - Pinyin above every Chinese character, which can be turned on or off
