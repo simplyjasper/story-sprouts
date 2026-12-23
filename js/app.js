@@ -1,4 +1,4 @@
-/* Story Sprouts · 故事芽芽 — © 2026 Jasper Ang. All rights reserved. */
+/* Story Sprouts · 故事芽芽 — © 2027 Jasper Ang. All rights reserved. */
 (() => {
 const D = window.STORIES, CL = window.CLIPS;
 const $ = s => document.querySelector(s), app = $('#app');
@@ -103,7 +103,7 @@ function home() {
     <div class="steps">${steps.map(([ic, bg, fg, h, p]) => `<div class="step"><div class="ic" style="background:${bg};color:${fg}">${icon(ic)}</div><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></section>
   <section class="sec"><div class="parents"><h2 class="sech">For grown-ups</h2><p class="sub">Made by a parent, for reading together or on their own.</p>
     <div class="feats">${feats.map(([ic, h, p]) => `<div class="feat"><svg style="color:var(--green)" aria-hidden="true"><use href="#${ic}"/></svg><div><b>${h}</b><span>${p}</span></div></div>`).join('')}</div></div></section>
-  <footer class="foot"><span>© 2026 Jasper Ang · Story Sprouts 故事芽芽. All rights reserved.</span><span>Stories and pictures are original.</span></footer>
+  <footer class="foot"><span>© 2027 Jasper Ang · Story Sprouts 故事芽芽. All rights reserved.</span><span>Stories and pictures are original.</span></footer>
   </main>`;
 }
 function lib() {
@@ -114,7 +114,7 @@ function lib() {
   ${next >= 0 ? `<a class="btn" href="#${lang}-${next + 1}">${p.done ? 'Continue' : 'Start'}: #${next + 1} <span class="${lang === 'zh' ? 'zhf' : ''}">${esc(list[next].title)}</span></a>` : `<span style="font-weight:800;color:var(--green-d)">All stories read. Well done!</span>`}</div></section>
   <div class="grid">${list.map((s, i) => { const g = starsFor(lang, s.id); return `<a class="book" href="#${lang}-${i + 1}"><div class="pic">${scene(s.id, lang)}<span class="num">#${i + 1}</span>${g ? `<span class="badge">Read</span>` : ''}</div>
     <div class="meta"><b class="${lang === 'zh' ? 'zhf' : ''}">${esc(s.title)}</b>${stars3(g)}</div></a>` }).join('')}</div>
-  <footer class="foot"><span>© 2026 Jasper Ang · Story Sprouts 故事芽芽</span><a href="#home">Back to overview</a></footer></main>`;
+  <footer class="foot"><span>© 2027 Jasper Ang · Story Sprouts 故事芽芽</span><a href="#home">Back to overview</a></footer></main>`;
 }
 function qHTML(q, qi, st) {
   const zh = V.lang === 'zh', done = st.q[qi] === true;
@@ -145,7 +145,7 @@ function story() {
     ${all ? `<section class="donecard"><svg class="m" viewBox="0 0 120 120" aria-hidden="true"><use href="#sprout"/></svg><h3>${T(`Well done, ${esc(r?.name || 'reader')}!`, `${esc(r?.name || '')}，真棒！`)}</h3>${stars3(st.score)}
       ${V.i < n - 1 ? `<a class="btn sun" href="#${lang}-${V.i + 2}">${T('Next story', '下一个故事')} ▶</a>` : `<a class="btn sun" href="#${lang}">${T('Back to all stories', '回到全部故事')}</a>`}</section>` : ''}
   </aside></div>
-  <footer class="foot"><span>© 2026 Jasper Ang · Story Sprouts 故事芽芽</span><a href="#home">Overview</a></footer></main>`;
+  <footer class="foot"><span>© 2027 Jasper Ang · Story Sprouts 故事芽芽</span><a href="#home">Overview</a></footer></main>`;
 }
 function readersModal() {
   return `<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Readers"><div class="box"><h2>Who's reading? · 谁在读？</h2>

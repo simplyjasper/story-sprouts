@@ -37,6 +37,6 @@ No build step is needed. It is a static site: `index.html`, `css/`, `js/`, `audi
 
 ## Copyright
 
-© 2026 Jasper Ang. All rights reserved.
+© 2027 Jasper Ang. All rights reserved.
 The stories, illustrations, narration recordings and code are original works.
 Please don't copy, redistribute or sell them without permission.

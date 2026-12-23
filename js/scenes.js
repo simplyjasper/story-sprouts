@@ -1,4 +1,4 @@
-/* Story Sprouts · original illustrations. © 2026 Jasper Ang */
+/* Story Sprouts · original illustrations. © 2027 Jasper Ang */
 const K='stroke="#2f1845" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
 const sky=(a,b)=>`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="250" fill="url(#sk)"/>`;
 const sun=(x,y)=>`<circle cx="${x}" cy="${y}" r="22" fill="#ffd23f" ${K}/>`;
