@@ -4,6 +4,7 @@ Read-along picture stories in **English and Chinese** for children aged 5–7.
 
 - 60 original illustrated stories (30 English, 30 Chinese), each with two comprehension questions
 - Natural recorded narration with **word-by-word highlighting**
+- Question speaker button reads the question, then each answer choice, lighting up each one
 - Three reading speeds: Slow, Normal and Fast
 - Pinyin above every Chinese character, which can be turned on or off
 - Stars and progress for each child, so siblings can share one device
@@ -32,7 +33,7 @@ No build step is needed. It is a static site: `index.html`, `css/`, `js/`, `audi
 | `js/app.js` | App: overview, libraries, story pages, narration player, questions, readers |
 | `js/data.js` | Story text, pinyin, questions and narration word timings |
 | `js/scenes.js` | Original story illustrations (SVG) |
-| `audio/` | Narration: one file per story per speed (`slow`, `normal`, `fast`) |
+| `audio/` | Narration: one file per story per speed (`slow`, `normal`, `fast`), plus `*-opts-*` for the answer choices and `*-x-*` for praise |
 | `img/` | App icons |
 
 ## Copyright

@@ -82,7 +82,7 @@ function home() {
     <div class="meter" aria-hidden="true"><i style="width:${p.done / p.total * 100}%"></i></div>
     <div class="row"><span>${p.done} of ${p.total} stories read · ${p.stars} ★</span><span class="btn" style="min-height:44px">${p.done ? 'Continue' : 'Start reading'} →</span></div></div></a>` };
   const steps = [['i-read', '#e7f6e3', '#2f9e5a', 'Read along', 'Tap “Read to me” and every word lights up as it’s spoken. Tap any sentence to hear it again.'],
-                 ['i-q', '#fff3cf', '#b07800', 'Answer two questions', 'Simple picture-based questions check understanding. A wrong answer just fades away so they can try again.'],
+                 ['i-q', '#fff3cf', '#b07800', 'Answer two questions', 'Tap the speaker to hear each question and its answers. A wrong answer just fades away so they can try again.'],
                  ['i-star', '#ffe3e3', '#d44a4a', 'Collect stars', 'Up to three stars per story. The bookshelf shows what’s been read, so it’s easy to pick up where they left off.']];
   const feats = [['i-voice', 'Natural narration', 'Every sentence is recorded and checked for correct pronunciation, including Chinese tones.'],
                  ['i-speed', 'Three reading speeds', 'Slow, Normal and Fast, so beginners can follow along and confident readers keep pace.'],
@@ -119,7 +119,7 @@ function lib() {
 function qHTML(q, qi, st) {
   const zh = V.lang === 'zh', done = st.q[qi] === true;
   const t = zh ? ruby(q.py_q) : esc(q.q).replace('___', `<span class="blank">${done ? esc(q.opts[q.ans]) : '&nbsp;'}</span>`);
-  return `<div class="q"><div class="qrow"><button class="say" data-act="sayq" data-v="${qi}" aria-label="Hear the question">${icon('spk')}</button><div class="qtext">${qi + 1}. ${t}</div></div>
+  return `<div class="q"><div class="qrow"><button class="say" data-act="sayq" data-v="${qi}" aria-label="${zh ? '听问题和答案' : 'Hear the question and answers'}">${icon('spk')}</button><div class="qtext">${qi + 1}. ${t}</div></div>
   <div class="opts">${q.opts.map((o, oi) => { const cls = done && oi === q.ans ? 'yes' : (st.wrong[qi] || []).includes(oi) ? 'no' : ''; return `<button class="opt ${cls}" data-act="ans" data-q="${qi}" data-o="${oi}" ${done || cls === 'no' ? 'disabled' : ''}>${zh ? ruby(q.py_opts[oi]) : esc(o)}</button>` }).join('')}</div></div>`;
 }
 function story() {
@@ -172,7 +172,7 @@ function route() {
   V.modal = modal && false; render(); scrollTo(0, 0);
   document.title = V.view === 'story' ? `${D[V.lang][V.i].title} · Story Sprouts` : V.view === 'lib' ? `${LANG[V.lang].name} · Story Sprouts` : 'Story Sprouts · 故事芽芽';
 }
-function preload() { const s = D[V.lang][V.i]; sprite(V.lang + '-' + s.id, S.speed); sprite(V.lang + '-x', S.speed) }
+function preload() { const s = D[V.lang][V.i]; sprite(V.lang + '-' + s.id, S.speed); sprite(V.lang + '-x', S.speed); sprite(V.lang + '-opts', S.speed) }
 function readAll() { if (reading) { stopVoice(); return } const s = D[V.lang][V.i]; const els = [...document.querySelectorAll('.line')]; setReading(true); speak([[s.title, $('#ttl')], ...s.lines.map((l, i) => [l, els[i]])], V.lang) }
 function addStars(n) { const r = me(); r.stars += n; save(); const e = $('#starN'); if (e) e.textContent = r.stars }
 function answer(qi, oi) {
@@ -189,7 +189,10 @@ function answer(qi, oi) {
 const ACT = {
   line: b => { const s = D[V.lang][V.i]; speak([[s.lines[+b.dataset.v], b]], V.lang) },
   readall: () => readAll(),
-  sayq: b => { const q = D[V.lang][V.i].qs[+b.dataset.v]; speak([[q.say || q.q]], V.lang) },
+  sayq: b => { // read the question, then each answer still in play; once answered, only the right one
+    const qi = +b.dataset.v, q = D[V.lang][V.i].qs[qi], done = V.st.q[qi] === true, wrong = V.st.wrong[qi] || [], el = b.closest('.q');
+    const opts = q.opts.map((o, oi) => [o, el.querySelector(`.opt[data-o="${oi}"]`), oi]).filter(([, , oi]) => done ? oi === q.ans : !wrong.includes(oi));
+    speak([[q.say || q.q, el.querySelector('.qtext')], ...opts.map(([o, e]) => [o, e])], V.lang) },
   ans: b => answer(+b.dataset.q, +b.dataset.o),
   py: () => { S.pinyin = !S.pinyin; save(); render() },
   speed: b => { stopVoice(); S.speed = b.dataset.v; save(); document.querySelectorAll('.spd button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === S.speed)); preload(); const s = D[V.lang][V.i]; speak([[s.lines[0], document.querySelector('.line')]], V.lang) },
