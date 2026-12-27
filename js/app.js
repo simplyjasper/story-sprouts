@@ -172,7 +172,7 @@ function route() {
   V.modal = modal && false; render(); scrollTo(0, 0);
   document.title = V.view === 'story' ? `${D[V.lang][V.i].title} · Story Sprouts` : V.view === 'lib' ? `${LANG[V.lang].name} · Story Sprouts` : 'Story Sprouts · 故事芽芽';
 }
-function preload() { const s = D[V.lang][V.i]; sprite(V.lang + '-' + s.id, S.speed); sprite(V.lang + '-x', S.speed); sprite(V.lang + '-opts', S.speed); if (V.lang === 'en') sprite('en-t', S.speed) }
+function preload() { const s = D[V.lang][V.i]; sprite(V.lang + '-' + s.id, S.speed); sprite(V.lang + '-x', S.speed); sprite(V.lang + '-opts', S.speed); sprite(V.lang + '-t', S.speed) }
 function readAll() { if (reading) { stopVoice(); return } const s = D[V.lang][V.i]; const els = [...document.querySelectorAll('.line')]; setReading(true); speak([[s.title, $('#ttl')], ...s.lines.map((l, i) => [l, els[i]])], V.lang) }
 function addStars(n) { const r = me(); r.stars += n; save(); const e = $('#starN'); if (e) e.textContent = r.stars }
 function answer(qi, oi) {
