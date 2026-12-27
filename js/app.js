@@ -24,7 +24,7 @@ const GAP = {slow: 1000, normal: 700, fast: 450};
 let ac; const actx = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume() } catch (e) {} return ac };
 addEventListener('pointerdown', actx, true);
 const synth = window.speechSynthesis, bufs = {}; let seq = 0, playing = null, reading = false;
-function sprite(g, sp) { const n = g + '-' + sp; return bufs[n] || (bufs[n] = fetch('audio/' + n + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer() }).then(ab => new Promise((res, rej) => actx().decodeAudioData(ab, res, rej))).catch(() => { delete bufs[n]; return null })) }
+function sprite(g, sp) { const n = g + '-' + sp; return bufs[n] || (bufs[n] = fetch('audio/' + n + '.mp3', {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.arrayBuffer() }).then(ab => new Promise((res, rej) => actx().decodeAudioData(ab, res, rej))).catch(() => { delete bufs[n]; return null })) }
 async function clip(k) { const c = CL[k]; if (!c) return null; const sp = S.speed, b = await sprite(c.g, sp); if (!b) return null; const [o, d] = c[sp]; return {b, o, d, w: (c.W && c.W[sp]) || c.w.map(t => t * d / c.L)} }
 function stopVoice() { seq++; if (playing) { try { playing.stop() } catch (e) {} playing = null } if (synth) try { synth.cancel() } catch (e) {} document.querySelectorAll('.reading,.w.on').forEach(e => e.classList.remove('reading', 'on')); setReading(false) }
 function playClip(c, el, my) { return new Promise(res => { try { const a = actx(), s = a.createBufferSource(); s.buffer = c.b; s.connect(a.destination);
@@ -172,7 +172,7 @@ function route() {
   V.modal = modal && false; render(); scrollTo(0, 0);
   document.title = V.view === 'story' ? `${D[V.lang][V.i].title} · Story Sprouts` : V.view === 'lib' ? `${LANG[V.lang].name} · Story Sprouts` : 'Story Sprouts · 故事芽芽';
 }
-function preload() { const s = D[V.lang][V.i]; sprite(V.lang + '-' + s.id, S.speed); sprite(V.lang + '-x', S.speed); sprite(V.lang + '-opts', S.speed) }
+function preload() { const s = D[V.lang][V.i]; sprite(V.lang + '-' + s.id, S.speed); sprite(V.lang + '-x', S.speed); sprite(V.lang + '-opts', S.speed); if (V.lang === 'en') sprite('en-t', S.speed) }
 function readAll() { if (reading) { stopVoice(); return } const s = D[V.lang][V.i]; const els = [...document.querySelectorAll('.line')]; setReading(true); speak([[s.title, $('#ttl')], ...s.lines.map((l, i) => [l, els[i]])], V.lang) }
 function addStars(n) { const r = me(); r.stars += n; save(); const e = $('#starN'); if (e) e.textContent = r.stars }
 function answer(qi, oi) {

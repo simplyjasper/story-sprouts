@@ -33,7 +33,7 @@ No build step is needed. It is a static site: `index.html`, `css/`, `js/`, `audi
 | `js/app.js` | App: overview, libraries, story pages, narration player, questions, readers |
 | `js/data.js` | Story text, pinyin, questions and narration word timings |
 | `js/scenes.js` | Original story illustrations (SVG) |
-| `audio/` | Narration: one file per story per speed (`slow`, `normal`, `fast`), plus `*-opts-*` for the answer choices and `*-x-*` for praise |
+| `audio/` | Narration: one file per story per speed (`slow`, `normal`, `fast`), plus `*-opts-*` for the answer choices, `*-x-*` for praise and `en-t-*` for a few re-recorded English titles |
 | `img/` | App icons |
 
 ## Copyright
